@@ -11,7 +11,7 @@ A physics-based color mixing simulation. Drop colors into a cauldron and watch t
 Colors are advected through a velocity field using two fluid simulation techniques layered together:
 
 **BFECC (Back-and-Forth Error Compensation and Correction)**
-Standard semi-Lagrangian advection runs forward then backward, uses the error to correct the forward pass. Reduces numerical dissipation by 70–80% — color stays vivid instead of fading to grey.
+Standard semi-Lagrangian advection runs forward then backward, uses the error to correct the forward pass. Significantly reduces numerical dissipation — color stays vivid instead of fading to grey.
 
 **SLICE (Semi-Lagrangian Integrated Conservation Equation)**
 An additional conservation correction pass on top of BFECC. Prevents the color mass loss that causes fading over time.
