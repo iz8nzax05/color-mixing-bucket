@@ -2,8 +2,6 @@
 
 A physics-based color mixing simulation. Drop colors into a cauldron and watch them swirl, blend, and mix like real paint — driven by a fluid dynamics engine.
 
-![Cauldron](coldren.png)
-
 ---
 
 ## How it works
@@ -29,7 +27,32 @@ Uses [pymixbox](https://github.com/scrtwpns/mixbox) for physically accurate pigm
 - Circular cauldron boundary mask — simulation stays inside the vessel
 - Intensity restoration system — prevents colors from fading to black or washing out to white
 - Real-time velocity field visualization toggle
+- Pixelated / smooth rendering toggle
+- Time control — speed up, slow down, reverse, or freeze the simulation
+- History rewind system with branching timeline
+- Procedural fallback textures when image assets aren't present
 - Numba JIT-compiled simulation core for performance
+
+---
+
+## Controls
+
+| Key / Input | Action |
+|---|---|
+| Mouse | Draw color into cauldron |
+| Click color dots | Change paint color |
+| `1` | Foundation mode |
+| `2` | Smooth mode |
+| `F` | Toggle flow field visualization |
+| `P` | Toggle pixelated / smooth rendering |
+| `R` | Toggle reverse / forward time |
+| `Space` | Toggle flow on / off |
+| `[` / `]` | Decrease / increase time speed |
+| `0` | Stop time |
+| `D` | Toggle drawing on / off |
+| `E` | Toggle fluids / mixing on / off |
+| `C` | Clear all colors |
+| `ESC` | Quit |
 
 ---
 
@@ -43,4 +66,4 @@ python main.py
 
 ---
 
-**~2,777 lines.**
+**~2,778 lines.**
