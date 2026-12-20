@@ -1,69 +1,24 @@
 # Color Mixing Bucket
 
-A physics-based color mixing simulation. Drop colors into a cauldron and watch them swirl, blend, and mix like real paint — driven by a fluid dynamics engine.
+A physics-based color mixing simulation. Drop colors into a cauldron and watch them swirl, blend,
+and mix like real paint, driven by an actual fluid dynamics engine instead of a simple blur.
 
----
+Colors get carried through a velocity field using two fluid-sim techniques stacked together:
+BFECC runs the standard semi-Lagrangian advection forward then backward and uses the difference
+to correct the forward pass, which cuts way down on the numerical smearing that normally makes
+simulated color fade to grey over time. On top of that, a SLICE conservation pass stops the
+actual color mass from leaking out as it moves, so things stay vivid through thousands of steps
+instead of washing out. Mixing itself uses real pigment math (via pymixbox) rather than naive RGB
+averaging, so cyan and yellow actually make green instead of brown-grey — it falls back to plain
+RGB blending if that library isn't installed.
 
-## How it works
-
-Colors are advected through a velocity field using two fluid simulation techniques layered together:
-
-**BFECC (Back-and-Forth Error Compensation and Correction)**
-Standard semi-Lagrangian advection runs forward then backward, uses the error to correct the forward pass. Significantly reduces numerical dissipation — color stays vivid instead of fading to grey.
-
-**SLICE (Semi-Lagrangian Integrated Conservation Equation)**
-An additional conservation correction pass on top of BFECC. Prevents the color mass loss that causes fading over time.
-
-Together they keep colors sharp and accurate through thousands of simulation steps.
-
-**Color mixing**
-Uses [pymixbox](https://github.com/scrtwpns/mixbox) for physically accurate pigment mixing (cyan + yellow = green, not grey). Falls back to simple RGB blending if pymixbox isn't installed.
-
----
-
-## Features
-
-- Drop any color into the cauldron — colors swirl and mix with fluid dynamics
-- Circular cauldron boundary mask — simulation stays inside the vessel
-- Intensity restoration system — prevents colors from fading to black or washing out to white
-- Real-time velocity field visualization toggle
-- Pixelated / smooth rendering toggle
-- Time control — speed up, slow down, reverse, or freeze the simulation
-- History rewind system with branching timeline
-- Procedural fallback textures when image assets aren't present
-- Numba JIT-compiled simulation core for performance
-
----
-
-## Controls
-
-| Key / Input | Action |
-|---|---|
-| Mouse | Draw color into cauldron |
-| Click color dots | Change paint color |
-| `1` | Foundation mode |
-| `2` | Smooth mode |
-| `F` | Toggle flow field visualization |
-| `P` | Toggle pixelated / smooth rendering |
-| `R` | Toggle reverse / forward time |
-| `Space` | Toggle flow on / off |
-| `[` / `]` | Decrease / increase time speed |
-| `0` | Stop time |
-| `D` | Toggle drawing on / off |
-| `E` | Toggle fluids / mixing on / off |
-| `C` | Clear all colors |
-| `ESC` | Quit |
-
----
-
-## Running it
+Everything runs inside a circular cauldron boundary, with time control to speed up, slow down,
+reverse, or freeze the sim, and a rewind system that lets you scrub back through history and
+branch off in a new direction. The simulation core is Numba JIT-compiled so it stays fast even
+with the fluid math running every frame.
 
 ```bash
 pip install pygame numpy numba
 pip install pymixbox  # optional — for accurate pigment mixing
 python main.py
 ```
-
----
-
-**~2,778 lines.**
